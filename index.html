@@ -35,11 +35,11 @@
 
 <body>
 
-<div class="topline">
+<!-- <div class="topline">
   <a href="./index.html" hreflang="en" class="is-current" aria-current="page">EN</a>
   <span>/</span>
   <a href="./index_epo.html" hreflang="eo">EO</a>
-</div>
+</div> -->
 
 <main class="wrap">
 
@@ -81,15 +81,15 @@
 
       <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0" title="PROPRA"
               allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
-
-      <video controls playsinline preload="metadata" poster="./static/images/fig1_overview.jpg">
-        <source src="./static/videos/teaser.mp4" type="video/mp4">
-      </video>
       -->
-      <div class="waiting">
+      <video controls autoplay muted playsinline preload="metadata" poster="./static/images/fig1_overview.jpg">
+        <source src="./static/videos/teaser.mp4#t=76" type="video/mp4">
+      </video>
+
+      <!-- <div class="waiting">
         <span>Teaser video</span>
         <code>static/videos/teaser.mp4</code>
-      </div>
+      </div> -->
     </div>
   </div>
 
@@ -164,7 +164,7 @@
   </details>
 
   <section id="method">
-    <h2>Method</h2>
+    <h2>Method - "PRO"prioceptive-and-"PR"oactive "A"nchoring</h2>
 
     <figure class="media">
       <a href="./static/images/fig2_pretrain.png" target="_blank" rel="noopener">
@@ -179,12 +179,42 @@
       </figcaption>
     </figure>
 
+  </section>
+
+  <section id="sensor">
+    <h2>Multi-modal gripper</h2>
+
     <p>
       Each fingertip history &mdash; 0.5&nbsp;s of 3 tactile and 6 proximity channels &mdash; gets its own
       encoder. The anchor is the current end-effector pose and gripper opening plus the next 10 actions:
       defined at every step, and needing no camera. A contrastive loss pulls each sensor embedding toward
       that anchor; the encoders then go into a diffusion policy and the anchor is dropped.
     </p>
+
+    <a href="./static/images/sensor.png" target="_blank" rel="noopener">
+        <img src="./static/images/sensor.png"
+             alt="Two pretraining schemes. (a) Image-anchored alignment ties sensor histories to image embeddings at the current time step. (b) PROPRA ties each sensor history to an anchor built from the current state and the forthcoming action chunk, with no direct sensor-to-sensor objective."
+             loading="lazy">
+      </a>
+
+      <div class="media">
+        <div class="slot">
+          <!-- When the video is ready, delete .waiting below and uncomment one of:
+
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0" title="PROPRA"
+                  allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          -->
+          <video autoplay loop playsinline preload="metadata" poster="./static/images/fig1_overview.jpg">
+            <source src="./static/videos/sample.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+          Example video - OpenLid sensing information visualization
+        </figcaption>
+
+        </div>
+      </div>
+
+
   </section>
 
   <section id="results">
@@ -194,30 +224,12 @@
       pretraining on average success rate, and keeps more pre-contact information in the proximity
       representation. The numbers are in the paper.
     </p>
+
+     <a href="./static/images/results.png" target="_blank" rel="noopener">
+        <img src="./static/images/results.png"
+             alt="Results' Table" loading="lazy">
+    </a>
   </section>
-
-  <section id="video">
-    <h2>Video</h2>
-
-    <div class="media">
-      <div class="slot">
-        <!-- When the video is ready, delete .waiting below and uncomment one of:
-
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0" title="PROPRA"
-                allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
-
-        <video controls playsinline preload="metadata" poster="./static/images/fig1_overview.jpg">
-          <source src="./static/videos/supplementary.mp4" type="video/mp4">
-        </video>
-        -->
-        <div class="waiting">
-          <span>Supplementary video</span>
-          <code>static/videos/supplementary.mp4</code>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="bibtex">
     <h2>BibTeX</h2>
     <pre><code>@misc{motoda2026propra,
